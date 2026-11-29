@@ -2382,6 +2382,22 @@ nav ul li a.active::after,
   margin-top: var(--space-xl);
 }
 
+.fall-employer-showcase .report-photo-card {
+  align-self: start;
+}
+
+.fall-employer-showcase + .fall-employer-showcase {
+  margin-top: var(--space-2xl);
+}
+
+.fall-employer-reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 0.48fr);
+}
+
+.fall-employer-showcase .report-photo-card img {
+  aspect-ratio: auto;
+}
+
 .location-feature {
   margin-top: var(--space-2xl);
   padding-top: var(--space-xl);
@@ -2433,6 +2449,30 @@ nav ul li a.active::after,
   color: var(--text-secondary);
   font-size: 0.82rem;
   font-weight: 700;
+}
+
+.fall-intro-grid .report-photo-card img {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 1041px) {
+  .report-media-grid.fall-intro-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.56fr);
+    gap: var(--space-md);
+    align-items: stretch;
+  }
+
+  .fall-intro-grid .report-photo-card {
+    align-self: start;
+  }
+}
+
+@media (901px <= width <= 1040px) {
+  .report-media-grid.fall-intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .location-photo img {
@@ -3785,6 +3825,10 @@ nav ul li a.active::after,
 
   .employer-showcase .report-photo-card {
     order: 2;
+  }
+
+  .fall-employer-reverse {
+    grid-template-columns: 1fr;
   }
 
   .goal-grid,
