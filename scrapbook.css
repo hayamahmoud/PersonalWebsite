@@ -253,7 +253,7 @@ body::after, body::before, .logo a::before, .hero-content::after, .section-divid
   #experience::before { display:none }
   #experience .section-header { text-align:center; padding:0 }
   #experience h2::before { display:none }
-  #tools { bottom:8px; right:8px }
+
 }
 @media print { #tools { display:none } }
 
@@ -342,6 +342,7 @@ body::after, body::before, .logo a::before, .hero-content::after, .section-divid
   width:clamp(112px,13vw,166px);
   rotate:-7deg;
 }
+.report-index-toggle { display:none }
 .coop-report-page .report-toc {
   display:grid;
   grid-template-columns:repeat(6,1fr);
@@ -449,9 +450,6 @@ body::after, body::before, .logo a::before, .hero-content::after, .section-divid
   .coop-report-page .sticker { top:88px; width:64px; right:26% }
   .coop-report-page .report-title-logo { width:54px; height:54px; margin-right:4px }
   .coop-report-page .draw-word { font-size:10.6vw }
-  .coop-report-page .report-toc { margin-top:26px; grid-template-columns:repeat(2,1fr) }
-  .coop-report-page .report-toc a { font-size:1rem; padding:10px 0 }
-  .coop-report-page .report-layout { scroll-margin-top:226px }
   .coop-report-page .report-section-card { padding:26px 12px 32px }
   .report-page-heading { gap:8px; margin-bottom:30px; flex-wrap:nowrap }
   .report-page-heading h2 { font-size:clamp(20px,5.7vw,30px) }
@@ -500,3 +498,133 @@ body::after, body::before, .logo a::before, .hero-content::after, .section-divid
 .fall-journal #job-description h3 { font:1.4rem/1.3 Journal }
 .fall-journal #job-description .posting-list p { margin-top:1rem }
 .fall-journal #job-description .report-copy-card { margin-top:3.5rem }
+
+/* Fall acknowledgements */
+.memory-row {
+  display:grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  align-items:center;
+  gap:clamp(24px, 4vw, 52px);
+  max-width:900px;
+  margin:64px auto;
+}
+.memory-row .report-copy-card,
+.memory-row .report-photo-card { align-self:center }
+.memory-row .report-photo-card img { aspect-ratio:auto; height:auto }
+.memory-row:nth-of-type(even) .report-photo-card::before { background-color:#c9825ad9 }
+@media (min-width:761px) {
+  .memory-row:nth-of-type(even) { grid-template-columns:34% minmax(0, 1fr) }
+  .memory-row:nth-of-type(even) .report-photo-card { order:-1; rotate:-2deg }
+}
+@media (max-width:760px) {
+  .memory-row { grid-template-columns: minmax(0, 1fr); gap:32px }
+  .memory-row .report-photo-card { width:min(95%,360px); justify-self:center }
+}
+
+/* Keep the tools clear of the text and form controls on small screens. */
+@media (max-width:1040px) {
+  .nav-container { width:100%; padding-inline:16px; height:74px }
+  .logo a { font-size:2.3rem }
+  #tools {
+    top:13px;
+    bottom:auto;
+    right:calc(50% - 18px);
+    transform:translateX(50%);
+    z-index:1002;
+    white-space:nowrap;
+    padding:2px;
+    box-shadow:none;
+    background:none;
+    border:0;
+  }
+  #tools button, #tools a { padding:10px 7px; min-height:44px }
+  #tools button span { display:none }
+  #tools small { top:100%; bottom:auto; right:50%; transform:translateX(50%); pointer-events:none }
+  .site-footer { padding-bottom:calc(2rem + env(safe-area-inset-bottom)) }
+}
+@media (max-width:440px) {
+  .nav-container { padding-inline:10px }
+  .nav-container .logo { left:12px }
+  .logo a { font-size:2rem }
+  #tools { right:calc(50% - 9px) }
+  #tools button, #tools a { font-size:15px; padding-inline:5px }
+  #tools input { width:32px }
+}
+@media (max-width:360px) {
+  #tools button, #tools a { font-size:14px; padding-inline:4px }
+  .logo a { font-size:1.8rem }
+}
+@media (max-width:760px) {
+  .project-card { padding-top:36px }
+  .project-description, .project-details li, .job-description li { font-size:1rem; line-height:1.55 }
+  .job-description { text-align:left; margin-left:0 }
+  .projects-grid, .skills-grid { row-gap:40px }
+  .report-pager-link { padding:14px; min-height:72px; min-width:0; overflow-wrap:anywhere }
+  .report-pager-link span { color:#57523d }
+  .coop-report-page .report-layout { scroll-margin-top:132px }
+  .report-index-toggle {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    min-height:48px;
+    margin-top:26px;
+    padding:10px 18px;
+    background:url(images/grain.svg),var(--accent);
+    border:0;
+    border-radius:10px 10px 0 0;
+    color:white;
+    cursor:pointer;
+    font:1.15rem/1.4 Journal;
+  }
+  .report-index-toggle::before {
+    content:"";
+    width:18px;
+    height:14px;
+    background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 6px);
+  }
+  .report-index-toggle::after {
+    content:"";
+    width:9px;
+    height:9px;
+    margin-left:auto;
+    border:solid currentColor;
+    border-width:0 2px 2px 0;
+    rotate:45deg;
+    translate:0 -2px;
+  }
+  .report-index-toggle[aria-expanded="true"]::after { rotate:225deg; translate:0 2px }
+  .report-index-toggle[aria-expanded="false"] + .report-toc { display:none }
+  .coop-report-page .report-toc {
+    grid-template-columns:1fr;
+    margin-top:0;
+    gap:0;
+    counter-reset:section-number;
+  }
+  .coop-report-page .report-toc a {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-height:46px;
+    border-radius:0;
+    padding:8px 16px;
+    background:url(images/grain.svg),var(--surface);
+    border-bottom:1px solid var(--border);
+    font-size:1.1rem;
+  }
+  .coop-report-page .report-toc a::before {
+    counter-increment:section-number;
+    content:counter(section-number,decimal-leading-zero);
+    background:var(--tab);
+    clip-path:var(--tear);
+    color:var(--text-primary);
+    font-size:.95rem;
+    padding:3px 7px;
+  }
+  .coop-report-page .report-toc a.active { background-color:#e2e5ce; color:var(--text-primary) }
+  .report-toc a.active::after { content:"✓"; margin-left:auto }
+  .memory-row { margin-block:48px }
+  .memory-row .report-photo-card { padding:10px 10px 20px; rotate:1deg }
+  .memory-row:nth-of-type(even) .report-photo-card { rotate:-1deg }
+  .memory-row .report-copy-card { padding:34px 16px 20px }
+}

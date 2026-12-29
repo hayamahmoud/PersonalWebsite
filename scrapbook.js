@@ -13,7 +13,7 @@
     <input type="color" value="#243757" aria-label="Ink colour" hidden>
     <button hidden>Undo</button>
     <button hidden>Clear</button>
-    <button hidden>Reset layout</button>
+    <button hidden>Reset<span> layout</span></button>
     ${book ? '<a href="#guestbook">Guestbook</a>' : ''}`;
   document.body.append(tools);
   const [pen, undo, clear, reset] = tools.querySelectorAll('button');
@@ -196,12 +196,12 @@
 
   main.querySelectorAll(`
     .sticker, .polaroid, .experience-logo, .term-journals img,
-    .report-title-logo, .job-posting-header img, .report-photo-card
+    .report-title-logo, .job-posting-header img
   `).forEach(item => movable(item));
 
   main.querySelectorAll(`
     .project-card-link, .skills-card, .contact-link-card, .contact-form-wrapper,
-    .experience-card, .term-journals article, .report-content-card, .goal-card,
+    .experience-card, .term-journals article, .report-content-card, .report-photo-card, .goal-card,
     .job-posting-card, .posting-block, .posting-list, .posting-benefits
   `).forEach(item => movable(item, true));
 

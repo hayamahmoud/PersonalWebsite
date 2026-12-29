@@ -65,14 +65,39 @@
   toggle.removeAttribute('onclick');
   toggle.setAttribute('aria-label', 'Open navigation');
   toggle.addEventListener('click', makeDrawer(menu, toggle, 'Navigation'));
-  const toc = document.querySelector('.report-toc');
+  // Keep the same report links and navigation handlers at every width.
+  const toc = document.querySelector('.report-toc[data-inline]');
   if (toc) {
     const sections = document.createElement('button');
     sections.type = 'button';
-    sections.className = 'report-menu-toggle';
+    sections.className = 'report-index-toggle';
     sections.textContent = 'Report sections';
-    toggle.before(sections);
-    sections.addEventListener('click', makeDrawer(toc, sections, 'Report sections'));
+    toc.id = 'report-index';
+    sections.setAttribute('aria-controls', toc.id);
+    toc.before(sections);
+
+    const close = () => sections.setAttribute('aria-expanded', 'false');
+    close();
+    sections.addEventListener('click', () => {
+      const open = sections.getAttribute('aria-expanded') === 'true';
+      sections.setAttribute('aria-expanded', String(!open));
+    });
+    toc.addEventListener('click', event => {
+      if (event.target.closest('a') && sections.getAttribute('aria-expanded') === 'true') {
+        close();
+        sections.focus({ preventScroll: true });
+      }
+    }, true);
+    document.addEventListener('click', event => {
+      if (!sections.contains(event.target) && !toc.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && sections.getAttribute('aria-expanded') === 'true') {
+        close();
+        sections.focus();
+      }
+    });
+    window.matchMedia('(max-width: 760px)').addEventListener('change', close);
   }
   mobile.addEventListener('change', () => drawers.forEach(drawer => drawer.sync()));
   drawers.forEach(drawer => drawer.sync());
