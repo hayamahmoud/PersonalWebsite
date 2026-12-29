@@ -17,6 +17,8 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="webstyle.css">
   <script src="responsive.js" defer></script>
+  <link rel="stylesheet" href="scrapbook.css">
+  <script src="scrapbook.js" defer></script>
 </head>
 <body>
   <!-- Navigation -->
@@ -291,26 +293,6 @@
       }
     });
 
-    function initScrollDownCues() {
-      const pageSections = Array.from(document.querySelectorAll('main > section'));
-      pageSections.slice(0, -1).forEach((section, index) => {
-        if (section.querySelector('.scroll-down-cue')) return;
-        const nextSection = pageSections[index + 1];
-        section.classList.add('has-scroll-cue');
-
-        const cue = document.createElement('button');
-        cue.type = 'button';
-        cue.className = 'scroll-down-cue';
-        cue.setAttribute('aria-label', 'Scroll down');
-        cue.innerHTML = '<span>Scroll down</span>';
-        cue.addEventListener('click', () => {
-          nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-
-        section.appendChild(cue);
-      });
-    }
-
     const form = document.querySelector('.contact-form');
     if (form) {
       form.addEventListener('submit', async event => {
@@ -346,7 +328,6 @@
       });
     }
 
-    initScrollDownCues();
     document.querySelectorAll('a[href="/coop-reports/f26/introduction/"]').forEach(link => {
       link.addEventListener('click', event => {
         if (window.location.protocol !== 'file:') return;

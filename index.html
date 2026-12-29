@@ -16,6 +16,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="webstyle.css">
   <script src="responsive.js" defer></script>
+  <link rel="stylesheet" href="scrapbook.css">
+  <script src="scrapbook.js" defer></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -57,10 +59,24 @@
 
   <main class="one-page">
     <section class="hero snap-section" id="home">
+      <span class="drag-note" aria-hidden="true">
+        <svg viewBox="0 0 60 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M58 3Q45 30 3 21M12 13L2 21L12 30"/>
+        </svg>drag me!
+      </span>
+      <button class="sticker pyramids" aria-label="Move pyramids"></button>
+      <button class="sticker stamp" aria-label="Move postage stamp"></button>
+      <button class="sticker lotus" aria-label="Move lotus"></button>
+      <button class="sticker pottery" aria-label="Move vase"></button>
+      <button class="sticker maple" aria-label="Move maple leaf">
+        <svg viewBox="0 0 60 62" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M30 60V43L16 45L18 40L3 29L8 27L5 17L15 20L17 16L23 24L20 8L26 11L30 2L35 11L41 8L37 24L44 16L46 20L56 17L53 27L58 29L42 40L44 45L30 43M30 43V32"/>
+        </svg>
+      </button>
       <div class="hero-content">
-        <div class="hero-image playful-card">
+        <div class="polaroid">
           <img src="images/photo.jpeg" alt="Haya Mahmoud - Software Engineering Student">
-          <div class="orbit-note" aria-hidden="true">Software Engineer + AI</div>
+          <div class="caption" aria-hidden="true">Software Engineer + AI</div>
         </div>
 
         <div class="hero-text reveal">
@@ -192,41 +208,25 @@
 
     <section class="coop-reports-section snap-section reveal" id="coop-reports">
       <div class="coop-shell whiteboard-board">
-        <div class="whiteboard-arrow arrow-one" aria-hidden="true"></div>
-        <div class="whiteboard-arrow arrow-two" aria-hidden="true"></div>
-
         <div class="section-header">
           <p class="section-kicker">Co-op Reports</p>
           <h2>Learning in the Field</h2>
-          <div class="section-divider"></div>
         </div>
-
-        <div class="coop-intro-grid">
-          <article class="coop-intro playful-card whiteboard-note">
-            <div class="coop-intro-topline">
-              <span class="coop-label">What is this section about?</span>
-            </div>
-            <h3>Stories from Each Co-op Work Term</h3>
-            <div class="coop-highlights" aria-label="Co-op reports by term">
-              <a href="/coop-reports/s26/introduction/"><span>Summer 2026</span></a>
-              <a href="/coop-reports/f26/introduction/"><span>Fall 2026</span></a>
-            </div>
+        <div class="term-journals">
+          <article>
+            <a href="/coop-reports/s26/introduction/">
+              <img src="images/kenna.jpg" alt="Kenna logo">
+              <h3>Summer 2026</h3>
+              <p>Web Applications Developer Co-op at Kenna</p>
+            </a>
           </article>
-
-          <a href="/coop-reports/f26/introduction/" class="coop-term-card playful-card whiteboard-note feature-note" aria-label="Open Fall 2026 co-op report">
-            <div class="coop-term-topline">
-              <span>Read Most Recent Report</span>
-            </div>
-            <div class="coop-term-main">
-              <p>Fall</p>
-              <h3>2026</h3>
-              <span class="coop-company-mark">In Progress</span>
-            </div>
-            <div class="coop-term-footer">
-              <span>View work term reflection</span>
-              <span aria-hidden="true">-&gt;</span>
-            </div>
-          </a>
+          <article>
+            <a href="/coop-reports/f26/introduction/">
+              <img src="images/freshbooks.png" alt="FreshBooks logo">
+              <h3>Fall 2026</h3>
+              <p>Full Stack Software Developer Co-op at FreshBooks</p>
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -582,6 +582,22 @@
         </div>
       </div>
     </section>
+    <form id="guestbook" name="guestbook" method="POST" action="/" enctype="multipart/form-data"
+          data-netlify="true" netlify-honeypot="bot-field" tabindex="-1">
+      <input type="hidden" name="form-name" value="guestbook">
+      <input type="text" name="bot-field" hidden tabindex="-1" autocomplete="off">
+      <h2>Sign my guestbook</h2>
+      <p>Leave a little something so I know you stopped by ♡</p>
+      <input id="signature" name="name" aria-label="Your name or nickname" maxlength="60" placeholder="Your name or nickname">
+      <svg id="signature-pad" viewBox="0 0 480 160" aria-label="Draw a doodle for Haya"></svg>
+      <input type="file" name="doodle" accept="image/png" hidden>
+      <div>
+        <button type="button" id="undo-stroke">Undo</button>
+        <button type="button" id="clear-pad">Clear drawing</button>
+      </div>
+      <button type="submit" class="btn btn-primary" aria-describedby="privacy">Send to Haya</button>
+      <output aria-live="polite"></output>
+    </form>
   </main>
 
   <footer class="site-footer">
@@ -741,7 +757,7 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('is-visible');
       });
-    }, { threshold: 0.16 });
+    }, { rootMargin: '100px 0px', threshold: 0 });
 
     document.querySelectorAll('.reveal, .project-card, .skills-card, .experience-card, .coop-intro, .coop-term-card').forEach(item => {
       revealObserver.observe(item);
@@ -766,27 +782,6 @@
       document.body.style.setProperty('--cursor-x', `${event.clientX}px`);
       document.body.style.setProperty('--cursor-y', `${event.clientY}px`);
     });
-
-    function initScrollDownCues() {
-      const pageSections = Array.from(document.querySelectorAll('main > section'));
-      pageSections.slice(0, -1).forEach((section, index) => {
-        if (section.querySelector('.scroll-down-cue')) return;
-        const nextSection = pageSections[index + 1];
-        section.classList.add('has-scroll-cue');
-
-        const cue = document.createElement('button');
-        cue.type = 'button';
-        cue.className = 'scroll-down-cue';
-        cue.setAttribute('aria-label', 'Scroll down');
-        cue.innerHTML = '<span>Scroll down</span>';
-        cue.addEventListener('click', () => {
-          nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          if (nextSection.id) updateSectionPath(nextSection.id);
-        });
-
-        section.appendChild(cue);
-      });
-    }
 
     async function submitContactForm(event) {
       event.preventDefault();
@@ -820,7 +815,6 @@
       }
     }
 
-    initScrollDownCues();
     if (form) form.addEventListener('submit', submitContactForm);
     document.querySelectorAll('a[href="/coop-reports/f26/introduction/"]').forEach(link => {
       link.addEventListener('click', event => {

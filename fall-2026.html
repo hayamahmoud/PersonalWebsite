@@ -15,6 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="webstyle.css">
+  <link rel="stylesheet" href="scrapbook.css">
+  <script src="scrapbook.js" defer></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -54,11 +56,11 @@
     </div>
   </header>
 
-  <main class="coop-report-page">
+  <main class="coop-report-page fall-journal">
     <section class="report-hero kenna-report-hero">
       <div class="report-hero-content">
-        <a href="/coop-reports/" class="report-back-link" data-section="coop-reports"> Back </a>
-        <!-- <p class="section-kicker">Co-op Work Term Report</p> -->
+        <a href="/coop-reports/" class="report-back-link" data-section="coop-reports"> Co-op Reports</a>
+        <button class="sticker pottery" aria-label="Move vase"></button>
         <div class="report-title-row">
           <h1 class="handwriting-title is-writing" tabindex="0" aria-label="Fall 2026. Activate to replay the typing animation.">
             <span class="draw-word" aria-hidden="true">
@@ -159,10 +161,178 @@
             <span class="report-section-count">03</span>
             <h2>Goals</h2>
           </header>
-          <section class="report-copy report-content-card report-copy-card">
-            <!-- Replace this placeholder with the Fall 2026 goals content. -->
-            <p>Learning goals will be added here, along with action plans, measures of success, and reflections.</p>
-          </section>
+          <div class="goal-grid">
+            <article class="goal-card">
+              <header class="goal-card-header">
+                <span class="goal-number">01</span>
+                <div>
+                  <span class="goal-category">Literacy · Technological Literacy</span>
+                  <h3>Understand backend systems and software architecture</h3>
+                  <p class="goal-summary">Develop a deeper understanding of backend development and software architecture by working with FreshBooks' existing systems, APIs, and integrations. I want to improve my ability to write clean, maintainable code and understand how different components of a large-scale application work together.</p>
+                </div>
+              </header>
+              <div class="goal-details">
+                <section class="goal-detail-card">
+                  <h4>Action Plan</h4>
+                  <ul>
+                      <li>Work on backend development tasks involving APIs, integrations, and existing services.</li>
+                      <li>Learn more about software design principles and architectural patterns, including hexagonal architecture.</li>
+                      <li>Review existing code and participate in code reviews to better understand the team's development standards.</li>
+                      <li>Apply feedback from experienced developers to improve the quality and structure of my code.</li>
+                  </ul>
+                </section>
+                <section class="goal-detail-card">
+                  <h4>Measure of Success</h4>
+                  <p>Successfully contribute to at least 3 backend development or refactoring tasks during my co-op term. Demonstrate improvement in writing maintainable code and become more comfortable understanding and modifying existing backend systems with less guidance.</p>
+                </section>
+                <section class="goal-detail-card goal-reflection-card">
+                  <h4>Reflection</h4>
+                  <div>
+                      <p>I exceeded this learning goal throughout my work term at FreshBooks. I gained significant hands-on experience working with backend services, REST APIs, third-party integrations, and microservices using Python. I upgraded over 14 REST API endpoints and contributed to restructuring backend components and integrations using hexagonal architecture.</p>
+                      <p>Working within a large, established codebase helped me understand the importance of writing clean, maintainable, and scalable code. Through code reviews and feedback from experienced developers, I also became more confident navigating unfamiliar code and making architectural decisions.</p>
+                      <p>By the end of my work term, I was able to complete complex backend development tasks with considerably less guidance than when I started.</p>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <article class="goal-card">
+              <header class="goal-card-header">
+                <span class="goal-number">02</span>
+                <div>
+                  <span class="goal-category">Critical &amp; Creative Thinking · Problem Solving</span>
+                  <h3>Investigate and resolve bugs independently</h3>
+                  <p class="goal-summary">Improve my ability to independently investigate, troubleshoot, and resolve technical issues in a professional software environment. I want to become more confident approaching unfamiliar problems and identifying solutions before relying on assistance from other developers.</p>
+                </div>
+              </header>
+              <div class="goal-details">
+                <section class="goal-detail-card">
+                  <h4>Action Plan</h4>
+                  <ul>
+                      <li>Investigate bugs and unexpected application behaviour by reviewing code, logs, and error messages.</li>
+                      <li>Use debugging tools and testing environments to identify the root causes of issues.</li>
+                      <li>Research possible solutions and evaluate different approaches before implementing changes.</li>
+                      <li>Ask teammates for guidance when necessary and apply what I learn to similar problems in the future.</li>
+                  </ul>
+                </section>
+                <section class="goal-detail-card">
+                  <h4>Measure of Success</h4>
+                  <p>Independently investigate and resolve at least 3 technical issues or bugs during my work term. Demonstrate an improved ability to identify root causes, explain my reasoning, and implement solutions that pass the necessary tests and code reviews.</p>
+                </section>
+                <section class="goal-detail-card goal-reflection-card">
+                  <h4>Reflection</h4>
+                  <div>
+                      <p>I successfully achieved this goal by independently investigating and resolving numerous technical issues throughout my work term. I also applied my problem-solving skills beyond my assigned development tasks. For example, in our AI hackathon, I developed BugSpray, an AI-powered tool that helps automate the investigation and resolution of simple bugs. Similarly, in innovation week, I also created an internal tool that automates test-account creation, reducing account setup time by approximately 92%.</p>
+                      <p>One of my biggest improvements was becoming more comfortable approaching problems without immediately knowing the answer. I learned to trust my problem-solving abilities while recognizing when it was appropriate to seek guidance from my teammates.</p>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <article class="goal-card">
+              <header class="goal-card-header">
+                <span class="goal-number">03</span>
+                <div>
+                  <span class="goal-category">Communicating · Oral Communication</span>
+                  <h3>Explain technical decisions to my team</h3>
+                  <p class="goal-summary">Become more confident communicating technical information to other developers and team members. I want to improve my ability to clearly explain my progress, discuss technical challenges, and contribute to engineering discussions.</p>
+                </div>
+              </header>
+              <div class="goal-details">
+                <section class="goal-detail-card">
+                  <h4>Action Plan</h4>
+                  <ul>
+                      <li>Actively participate in daily standups, sprint planning, and other team meetings.</li>
+                      <li>Clearly communicate my progress, blockers, and proposed solutions when discussing assigned tasks.</li>
+                      <li>Participate in technical discussions and ask thoughtful questions to better understand engineering decisions.</li>
+                      <li>Practice explaining my code changes and technical decisions during pull request reviews.</li>
+                  </ul>
+                </section>
+                <section class="goal-detail-card">
+                  <h4>Measure of Success</h4>
+                  <p>Consistently provide clear updates during team meetings and actively contribute to technical discussions throughout the term. By the end of my co-op, feel more confident explaining my work, asking questions, and discussing technical decisions with my teammates.</p>
+                </section>
+                <section class="goal-detail-card goal-reflection-card">
+                  <h4>Reflection</h4>
+                  <div>
+                      <p>I achieved this goal by actively participating in daily standups, sprint planning, technical discussions, and team meetings. Throughout my work term, I became more comfortable communicating my progress, raising blockers, explaining technical decisions, and proposing solutions.</p>
+                      <p>Working on larger features also gave me opportunities to collaborate with developers, QA engineers, managers, and other stakeholders. I learned how to communicate technical information clearly to people with different levels of technical knowledge.</p>
+                      <p>By the end of my co-op, I felt significantly more confident expressing my ideas, asking questions, providing feedback, and contributing to engineering discussions. I also learned that effective communication is just as important as technical ability when working on a collaborative software engineering team.</p>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <article class="goal-card">
+              <header class="goal-card-header">
+                <span class="goal-number">04</span>
+                <div>
+                  <span class="goal-category">Critical &amp; Creative Thinking · Depth &amp; Breadth of Understanding</span>
+                  <h3>Follow code from development to production</h3>
+                  <p class="goal-summary">Develop a better understanding of how software is tested, deployed, and maintained in a production environment. I want to learn more about the tools and processes used to ensure applications remain reliable and perform well for a large number of users.</p>
+                </div>
+              </header>
+              <div class="goal-details">
+                <section class="goal-detail-card">
+                  <h4>Action Plan</h4>
+                  <ul>
+                      <li>Gain hands-on experience working with Docker, Kubernetes, and different application environments.</li>
+                      <li>Learn how to inspect application logs, monitor services, and investigate issues in development and testing environments.</li>
+                      <li>Become more familiar with the team's CI/CD pipelines, automated testing practices, and release processes.</li>
+                      <li>Observe and participate in deployment-related tasks when opportunities arise.</li>
+                  </ul>
+                </section>
+                <section class="goal-detail-card">
+                  <h4>Measure of Success</h4>
+                  <p>Successfully use development and monitoring tools to investigate or validate application behaviour. By the end of the term, demonstrate a stronger understanding of how code moves from development to production and how engineers maintain reliable applications.</p>
+                </section>
+                <section class="goal-detail-card goal-reflection-card">
+                  <h4>Reflection</h4>
+                  <div>
+                      <p>I successfully achieved this goal by gaining practical experience with the software development lifecycle in a production environment. Throughout my work term, I worked with Docker, Kubernetes, Azure DevOps, CI/CD pipelines, and different application environments.</p>
+                      <p>I regularly wrote and maintained unit, integration, and regression tests, investigated application logs, and participated in a development workflow involving daily production releases.</p>
+                      <p>Mainly working on payroll-related features particularly helped me understand the importance of software reliability, accuracy, and thorough testing, as businesses depend on these systems to pay their employees correctly.</p>
+                      <p>I now have a much stronger understanding of how software moves from development to production and the processes engineers follow to ensure that applications remain reliable while continuously delivering new features.</p>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <article class="goal-card">
+              <header class="goal-card-header">
+                <span class="goal-number">05</span>
+                <div>
+                  <span class="goal-category">Professional &amp; Ethical Behaviour · Personal Organization/Time Management</span>
+                  <h3>Take ownership of my work and manage my time</h3>
+                  <p class="goal-summary">Improve my ability to manage development tasks independently and take greater ownership of my work. I want to become more effective at estimating how long tasks will take, prioritizing responsibilities, and delivering quality work within the team's development schedule.</p>
+                </div>
+              </header>
+              <div class="goal-details">
+                <section class="goal-detail-card">
+                  <h4>Action Plan</h4>
+                  <ul>
+                      <li>Break down assigned development tasks into smaller, manageable steps.</li>
+                      <li>Set realistic timelines and communicate early when I encounter blockers or unexpected challenges.</li>
+                      <li>Use the team's project management tools to track my progress and stay organized.</li>
+                      <li>Take greater responsibility for completing tasks from initial development through testing and code review.</li>
+                      <li>Apply feedback from my supervisor and teammates to improve my workflow.</li>
+                  </ul>
+                </section>
+                <section class="goal-detail-card">
+                  <h4>Measure of Success</h4>
+                  <p>Successfully complete at least 3 assigned development tasks from start to finish with increasing independence. Consistently communicate progress and blockers, meet agreed-upon deadlines, and demonstrate improvement in managing my workload throughout the term.</p>
+                </section>
+                <section class="goal-detail-card goal-reflection-card">
+                  <h4>Reflection</h4>
+                  <div>
+                      <p>I exceeded this learning goal by taking ownership of increasingly complex development tasks and contributing to five major engineering initiatives throughout my work term. In particular, I led the development of a workers' compensation feature and the redesign and implementation of the payroll tax documents page.</p>
+                      <p>These experiences required me to break down larger tasks, manage priorities, track progress through Jira, communicate challenges, and take responsibility for my work from initial development through testing and release.</p>
+                      <p>I became much more independent as the term progressed and improved my ability to estimate tasks, manage my workload, and deliver quality work within the team's development schedule. I am particularly proud of how much ownership I gained throughout this experience, and I am leaving FreshBooks as a more confident, responsible, and independent software engineer.</p>
+                  </div>
+                </section>
+              </div>
+            </article>
+          </div>
         </article>
 
         <article class="report-section-card" id="job-description">
@@ -170,7 +340,56 @@
             <span class="report-section-count">04</span>
             <h2>Job Description</h2>
           </header>
+          <div class="job-posting-card">
+            <div class="posting-title-row">
+              <div>
+                <p class="posting-eyebrow">FreshBooks · Fall 2026</p>
+                <h3>Full-Stack Developer Co-op</h3>
+              </div>
+              <span class="posting-badge">Remote · 4 months</span>
+            </div>
+            <p>FreshBooks hired co-op students to join a product team and ship code to production early in the term. The role was remote, with the option to work from the Toronto office.</p>
+          </div>
+
+          <div class="posting-grid">
+            <section class="posting-block">
+              <h3>About FreshBooks</h3>
+              <p>FreshBooks builds accounting software for small business owners and accountants. Its tools automate invoicing, expense tracking, payments, and payroll.</p>
+            </section>
+            <section class="posting-block">
+              <h3>Mentorship and support</h3>
+              <p>FreshBooks paired each student with a dedicated mentor and offered company and team onboarding, ongoing coaching, and training. FreshBooks also provided tools for working remotely with colleagues across North America and Europe.</p>
+            </section>
+          </div>
+
+          <div class="posting-list-board">
+            <section class="posting-list">
+              <h3>Responsibilities</h3>
+              <ul>
+                <li>Write scalable backend microservices in Python and Ruby.</li>
+                <li>Build interactive web components with Ember.js, React, and JavaScript.</li>
+                <li>Deploy applications using Docker, Azure DevOps, and Google Cloud Platform.</li>
+                <li>Work with Redis, Elasticsearch, and Kibana to support the customer experience.</li>
+                <li>Write automated tests to maintain code coverage and quality.</li>
+                <li>Collaborate with the team to build and release new features for customers.</li>
+                <li>Help make technical decisions about service architecture.</li>
+              </ul>
+            </section>
+            <section class="posting-list">
+              <h3>Qualifications</h3>
+              <ul>
+                <li>Currently pursuing a degree in engineering, computer science, or a related field.</li>
+                <li>Experience building and working with RESTful APIs or related web technologies.</li>
+                <li>Experience with relational databases such as MySQL or PostgreSQL.</li>
+                <li>Familiarity with cloud platforms such as AWS, Google Cloud, or Azure.</li>
+                <li>Experience using version control tools such as Git.</li>
+              </ul>
+              <p><strong>Preferred experience</strong> included developing web applications during a previous co-op or work term.</p>
+            </section>
+          </div>
+
           <section class="report-copy report-content-card report-copy-card">
+            <h3>My role on the payroll team</h3>
             <p>My work on TNG focused on the FreshBooks Payroll service. As FreshBooks reorganized its teams to prepare for its 2027 product plans, I was scheduled to move to Team Alchemy on December 1, 2026, to work on the core accounting product.</p>
             <p>I worked with colleagues in the Netherlands, including my manager. I followed FTS workflows to keep work moving across time zones and made use of our overlapping hours to connect in real time.</p>
           </section>
@@ -550,26 +769,6 @@
 
     replayTypingTitle();
 
-    function initScrollDownCues() {
-      const pageSections = Array.from(document.querySelectorAll('main > section'));
-      pageSections.slice(0, -1).forEach((section, index) => {
-        if (section.querySelector('.scroll-down-cue')) return;
-        const nextSection = pageSections[index + 1];
-        section.classList.add('has-scroll-cue');
-
-        const cue = document.createElement('button');
-        cue.type = 'button';
-        cue.className = 'scroll-down-cue';
-        cue.setAttribute('aria-label', 'Scroll down');
-        cue.innerHTML = '<span>Scroll down</span>';
-        cue.addEventListener('click', () => {
-          nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-
-        section.appendChild(cue);
-      });
-    }
-
     window.addEventListener('scroll', () => {
       const nav = document.querySelector('.top-nav');
       nav.classList.toggle('scrolled', window.scrollY > 50);
@@ -586,7 +785,6 @@
     requestAnimationFrame(() => {
       showReportSection(initialReportSection, { replace: true, scroll: false });
     });
-    initScrollDownCues();
   </script>
 </body>
 </html>

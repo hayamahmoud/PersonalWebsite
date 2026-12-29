@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="webstyle.css" />
   <script src="responsive.js" defer></script>
+  <link rel="stylesheet" href="scrapbook.css">
+  <script src="scrapbook.js" defer></script>
 </head>
 
 <body>
@@ -378,27 +380,6 @@ document.querySelectorAll('a[data-section]').forEach(link => {
   });
 });
 
-function initScrollDownCues() {
-  const pageSections = Array.from(document.querySelectorAll('main > section'));
-  pageSections.slice(0, -1).forEach((section, index) => {
-    if (section.querySelector('.scroll-down-cue')) return;
-    const nextSection = pageSections[index + 1];
-    section.classList.add('has-scroll-cue');
-
-    const cue = document.createElement('button');
-    cue.type = 'button';
-    cue.className = 'scroll-down-cue';
-    cue.setAttribute('aria-label', 'Scroll down');
-    cue.innerHTML = '<span>Scroll down</span>';
-    cue.addEventListener('click', () => {
-      nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    section.appendChild(cue);
-  });
-}
-
-initScrollDownCues();
 </script>
 
 
